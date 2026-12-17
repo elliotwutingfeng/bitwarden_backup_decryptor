@@ -20,15 +20,11 @@ import 'package:cipherlib/cipherlib.dart';
 import 'package:cipherlib/codecs.dart';
 import 'package:cipherlib/hashlib.dart';
 
-Uint8List hmacSHA256Digest(final Uint8List key, final Uint8List data) =>
+Uint8List hmacSHA256Digest(Uint8List key, Uint8List data) =>
     sha256.hmac.by(key).convert(data).bytes;
 
 /// Reference: https://en.wikipedia.org/wiki/HKDF
-Uint8List hkdfExpand(
-  final Uint8List key,
-  final Uint8List info,
-  final int length,
-) {
+Uint8List hkdfExpand(Uint8List key, Uint8List info, int length) {
   Uint8List t = Uint8List(0);
   Uint8List okm = Uint8List(0);
   int i = 0;
@@ -48,12 +44,12 @@ Uint8List hkdfExpand(
 }
 
 (Uint8List encKey, Uint8List macKey) getEncAndMacKeys(
-  final String passphrase,
-  final String passphraseSalt,
-  final int kdfType,
-  final int kdfIterations,
-  final int? kdfMemory,
-  final int? kdfParallelism,
+  String passphrase,
+  String passphraseSalt,
+  int kdfType,
+  int kdfIterations,
+  int? kdfMemory,
+  int? kdfParallelism,
 ) {
   final Uint8List password = toUtf8(passphrase);
   final Uint8List salt = toUtf8(passphraseSalt);
@@ -83,7 +79,7 @@ Uint8List hkdfExpand(
 }
 
 /// PKCS7 padding before AES-CBC encryption.
-Uint8List pad(final Uint8List bytes, final int blockSizeBytes) {
+Uint8List pad(Uint8List bytes, int blockSizeBytes) {
   final int padLength = blockSizeBytes - (bytes.length % blockSizeBytes);
   final Uint8List padded = Uint8List(bytes.length + padLength)
     ..setAll(0, bytes);
@@ -92,25 +88,26 @@ Uint8List pad(final Uint8List bytes, final int blockSizeBytes) {
 }
 
 /// PKCS7 unpadding after AES-CBC decryption.
-Uint8List unpad(final Uint8List bytes) =>
-    Padding.pkcs7.unpad(bytes, bytes.length);
+Uint8List unpad(Uint8List bytes) => Padding.pkcs7.unpad(bytes, bytes.length);
 
 /// Encrypts/Decrypts [sourceText] with symmetric [key] and initialization
 /// vector [iv].
 ///
 /// To encrypt, set [encrypt] to true. To decrypt, set [encrypt] to false.
 Uint8List aesCbc(
-  final Uint8List key,
-  final Uint8List iv,
-  final Uint8List sourceText,
-  final bool encrypt,
+  Uint8List key,
+  Uint8List iv,
+  Uint8List sourceText,
+  bool encrypt,
 ) {
-  final AESInCBCMode cbc = AES(key, Padding.none).cbc(iv);
-  return encrypt ? cbc.encrypt(sourceText) : cbc.decrypt(sourceText);
+  final AESCBC cbc = AES(key).cbc(padding: Padding.none);
+  return encrypt
+      ? cbc.encrypt(sourceText, iv: iv)
+      : cbc.decrypt(sourceText, iv: iv);
 }
 
 /// Compare 2 lists of integers element-by-element in constant-time.
-bool listEquals(final List<int> list1, final List<int> list2) {
+bool listEquals(List<int> list1, List<int> list2) {
   if (list1.length != list2.length) return false;
   int mismatch = 0;
   for (int i = 0; i < list1.length; i++) {

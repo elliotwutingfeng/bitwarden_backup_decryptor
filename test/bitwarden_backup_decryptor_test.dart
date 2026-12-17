@@ -40,9 +40,8 @@ void main() {
     test('Captures passphrase correctly', () {
       final MockStdin stdin = MockStdin();
 
-      when(
-        () => stdin.readLineSync(encoding: utf8),
-      ).thenReturn(ctv.testPassphrase);
+      when(() => stdin.readLineSync(encoding: utf8))
+          .thenReturn(ctv.testPassphrase);
       when(() => stdin.echoMode).thenReturn(false);
 
       IOOverrides.runZoned(() {
@@ -135,11 +134,10 @@ void main() {
       expect(
         () => decryptVault(
           jsonDecode(
-                '{"salt":"","kdfType":1,"kdfIterations":1,'
-                '"kdfMemory":1,"kdfParallelism":1,'
-                '"encKeyValidation_DO_NOT_EDIT":""}',
-              )
-              as Map<String, dynamic>,
+            '{"salt":"","kdfType":1,"kdfIterations":1,'
+            '"kdfMemory":1,"kdfParallelism":1,'
+            '"encKeyValidation_DO_NOT_EDIT":""}',
+          ) as Map<String, dynamic>,
           '',
         ),
         throwsFormatException,
@@ -147,10 +145,9 @@ void main() {
       expect(
         () => decryptVault(
           jsonDecode(
-                '{"salt":null,"kdfType":null,"kdfIterations":null,'
-                '"kdfMemory":null,"kdfParallelism":null}',
-              )
-              as Map<String, dynamic>,
+            '{"salt":null,"kdfType":null,"kdfIterations":null,'
+            '"kdfMemory":null,"kdfParallelism":null}',
+          ) as Map<String, dynamic>,
           '',
         ),
         throwsTypeError,
@@ -158,10 +155,9 @@ void main() {
       expect(
         () => decryptVault(
           jsonDecode(
-                '{"salt":"","kdfType":999,"kdfIterations":1,'
-                '"kdfMemory":1,"kdfParallelism":1}',
-              )
-              as Map<String, dynamic>,
+            '{"salt":"","kdfType":999,"kdfIterations":1,'
+            '"kdfMemory":1,"kdfParallelism":1}',
+          ) as Map<String, dynamic>,
           '',
         ),
         throwsArgumentError,
@@ -194,11 +190,11 @@ void main() {
     test('Reject arguments with invalid lengths', () {
       expect(
         () => aesCbc(Uint8List(0), Uint8List(16), Uint8List(16), true),
-        throwsStateError,
+        throwsArgumentError,
       );
       expect(
         () => aesCbc(Uint8List(16), Uint8List(0), Uint8List(16), true),
-        throwsStateError,
+        throwsArgumentError,
       );
       expect(
         () => aesCbc(Uint8List(16), Uint8List(16), Uint8List(17), true),

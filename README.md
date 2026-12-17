@@ -12,7 +12,7 @@ This application is not affiliated with Bitwarden, Inc.
 
 ## Requirements
 
-- **Minimum Dart SDK:** 3.11.0
+- **Minimum Dart SDK:** 3.14.0
 - **OS:** Either Windows, macOS, or Linux
 
 ### Safety

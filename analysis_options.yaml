@@ -29,7 +29,6 @@ linter:
     - sort_pub_dependencies
     - type_annotate_public_apis
     - unawaited_futures
-    - unnecessary_await_in_return
     - unnecessary_breaks
     - unnecessary_lambdas
     - unnecessary_parenthesis

@@ -30,9 +30,9 @@ const String testVaultSalt = 'ZWJYgGWulXafn/ABTx/Cuw==';
 /// Sample vault JSON retrieved from
 /// https://bitwarden.com/help/condition-bitwarden-import/#condition-a-json
 const String testPlainTextVaultFileName = 'test/individual.json';
-final String testPlainTextVault = File(
-  testPlainTextVaultFileName,
-).readAsStringSync().replaceAll('\r\n', '\n'); // Windows compatibility
+final String testPlainTextVault = File(testPlainTextVaultFileName)
+    .readAsStringSync()
+    .replaceAll('\r\n', '\n'); // Windows compatibility
 
 const Map<String, Map<String, String>> testEncryptedVaultFileName = {
   'PBKDF2': {
@@ -47,26 +47,22 @@ const Map<String, Map<String, String>> testEncryptedVaultFileName = {
 final Map<String, Map<String, dynamic>> testEncryptedVault = {
   'PBKDF2': {
     'default': jsonDecode(
-      File(
-        testEncryptedVaultFileName['PBKDF2']!['default']!,
-      ).readAsStringSync(),
+      File(testEncryptedVaultFileName['PBKDF2']!['default']!)
+          .readAsStringSync(),
     ),
     'maximum': jsonDecode(
-      File(
-        testEncryptedVaultFileName['PBKDF2']!['maximum']!,
-      ).readAsStringSync(),
+      File(testEncryptedVaultFileName['PBKDF2']!['maximum']!)
+          .readAsStringSync(),
     ),
   },
   'Argon2id': {
     'default': jsonDecode(
-      File(
-        testEncryptedVaultFileName['Argon2id']!['default']!,
-      ).readAsStringSync(),
+      File(testEncryptedVaultFileName['Argon2id']!['default']!)
+          .readAsStringSync(),
     ),
     'maximum': jsonDecode(
-      File(
-        testEncryptedVaultFileName['Argon2id']!['maximum']!,
-      ).readAsStringSync(),
+      File(testEncryptedVaultFileName['Argon2id']!['maximum']!)
+          .readAsStringSync(),
     ),
   },
 };
@@ -97,10 +93,10 @@ const Map<dynamic, dynamic> testKdfSettings = {
 /// given an initialization vector [ivB64],
 /// an encryption key [encKey] and MAC key [macKey].
 String _encrypt(
-  final String plaintext,
-  final String ivB64,
-  final Uint8List encKey,
-  final Uint8List macKey,
+  String plaintext,
+  String ivB64,
+  Uint8List encKey,
+  Uint8List macKey,
 ) {
   final Uint8List iv = fromBase64(ivB64);
   final Uint8List encodedPlaintext = toUtf8(plaintext);
@@ -123,7 +119,7 @@ String _encrypt(
 /// testKdfType 0 -> PBKDF2
 ///
 /// testKdfType 1 -> Argon2id
-String createTestVault(final int testKdfType, final String testKdfStrength) {
+String createTestVault(int testKdfType, String testKdfStrength) {
   if (testKdfType != 0 && testKdfType != 1) {
     throw ArgumentError('`kdfType` must be 0 or 1');
   }
@@ -179,7 +175,7 @@ String createTestVault(final int testKdfType, final String testKdfStrength) {
 }
 
 // coverage:ignore-start
-void main(final List<String> args) {
+void main(List<String> args) {
   if (args.length != 2) {
     throw ArgumentError('Number of arguments must be 2.');
   }
