@@ -43,7 +43,7 @@ String _decrypt(String encrypted, Uint8List encKey, Uint8List macKey) {
             ..add(vault))
           .toBytes();
   final Uint8List finalMac = hmacSHA256Digest(macKey, b);
-  if (!listEquals(mac, finalMac)) {
+  if (!constantTimeEquals(mac, finalMac)) {
     throw IncorrectPasswordException('Password incorrect');
   }
 

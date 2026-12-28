@@ -87,6 +87,8 @@ void main(List<String> args) {
     _terminate(e.message);
   } on FileSystemException catch (e) {
     _terminate(e.message);
+  } on StdinException catch (e) {
+    _terminate(e.message);
   } on ArgumentError catch (e) {
     _terminate(e.message as String);
   } on TypeError catch (e) {

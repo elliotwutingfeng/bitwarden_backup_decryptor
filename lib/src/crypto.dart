@@ -23,26 +23,6 @@ import 'package:cipherlib/hashlib.dart';
 Uint8List hmacSHA256Digest(Uint8List key, Uint8List data) =>
     sha256.hmac.by(key).convert(data).bytes;
 
-/// Reference: https://en.wikipedia.org/wiki/HKDF
-Uint8List hkdfExpand(Uint8List key, Uint8List info, int length) {
-  Uint8List t = Uint8List(0);
-  Uint8List okm = Uint8List(0);
-  int i = 0;
-
-  while (okm.length < length) {
-    i++;
-    final Uint8List input = Uint8List(t.length + info.length + 1)
-      ..setAll(0, t)
-      ..setAll(t.length, info)
-      ..setAll(t.length + info.length, [i]);
-    t = hmacSHA256Digest(key, input);
-    okm = Uint8List(okm.length + t.length)
-      ..setAll(0, okm)
-      ..setAll(okm.length, t);
-  }
-  return okm.sublist(0, length);
-}
-
 (Uint8List encKey, Uint8List macKey) getEncAndMacKeys(
   String passphrase,
   String passphraseSalt,
@@ -72,8 +52,14 @@ Uint8List hkdfExpand(Uint8List key, Uint8List info, int length) {
     throw ArgumentError('Unknown KDF type');
   }
 
-  final Uint8List encKey = hkdfExpand(key, toUtf8('enc'), 32);
-  final Uint8List macKey = hkdfExpand(key, toUtf8('mac'), 32);
+  final Uint8List encKey = sha256
+      .hkdf(info: toUtf8('enc'), keyLength: keyLength)
+      .expand(key)
+      .bytes;
+  final Uint8List macKey = sha256
+      .hkdf(info: toUtf8('mac'), keyLength: keyLength)
+      .expand(key)
+      .bytes;
 
   return (encKey, macKey);
 }
@@ -104,14 +90,4 @@ Uint8List aesCbc(
   return encrypt
       ? cbc.encrypt(sourceText, iv: iv)
       : cbc.decrypt(sourceText, iv: iv);
-}
-
-/// Compare 2 lists of integers element-by-element in constant-time.
-bool listEquals(List<int> list1, List<int> list2) {
-  if (list1.length != list2.length) return false;
-  int mismatch = 0;
-  for (int i = 0; i < list1.length; i++) {
-    mismatch |= list1[i] ^ list2[i];
-  }
-  return mismatch == 0;
 }

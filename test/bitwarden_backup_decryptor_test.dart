@@ -76,6 +76,21 @@ void main() {
     });
   }, timeout: Timeout(Duration(seconds: 30)));
 
+  group('main', () {
+    test('Exits cleanly when stdin is not a terminal', () async {
+      final ProcessResult result = await Process.run(
+        Platform.resolvedExecutable,
+        [
+          'lib/bitwarden_backup_decryptor.dart',
+          ctv.testEncryptedVaultFileName['PBKDF2']!['default']!,
+        ],
+      );
+      expect(result.exitCode, 1);
+      expect(result.stdout, isEmpty);
+      expect(result.stderr, isNot(contains('Unhandled exception')));
+    });
+  }, timeout: Timeout(Duration(seconds: 30)));
+
   group('decryptVault', () {
     for (final String strength in ['default', 'maximum']) {
       test(
