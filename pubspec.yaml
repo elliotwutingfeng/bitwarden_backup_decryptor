@@ -1,5 +1,5 @@
 name: bitwarden_backup_decryptor
-description: Offline command-line tool, not a library, to decrypt and audit backup files exported from Bitwarden.
+description: Offline command-line tool, not a library, to decrypt and audit backup files exported from Bitwarden. This application is not affiliated with Bitwarden, Inc.
 version: 0.0.1
 repository: https://github.com/elliotwutingfeng/bitwarden_backup_decryptor
 funding:

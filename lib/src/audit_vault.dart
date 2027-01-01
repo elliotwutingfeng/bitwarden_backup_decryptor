@@ -1,4 +1,6 @@
-// Offline CLI tool to decrypt and audit backup files exported from Bitwarden
+// Offline command-line tool, not a library, to decrypt and audit backup files
+// exported from Bitwarden. This application is not affiliated
+// with Bitwarden, Inc.
 // Copyright (C) 2024 Wu Tingfeng <wutingfeng@outlook.com>
 //
 // This program is free software: you can redistribute it and/or modify

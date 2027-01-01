@@ -35,7 +35,7 @@ These follow from what the tool does, so they are not vulnerabilities:
 - **The computer must be trustworthy.** The tool cannot protect you from malware, or from someone who controls your account on that machine.
 - **Secrets stay in memory until the tool exits.** The password, keys and decrypted vault are not wiped, and the operating system may write them to swap or a crash dump.
 - **The encrypted backup file decides how much work is needed.** Its key derivation settings are used before the password can be checked, so a tampered file can use a lot of memory and time. Only open backups you trust.
-- **A encrypted backup is only as strong as its password.** Anyone with a copy of the file can try passwords against it without using this tool.
+- **An encrypted backup is only as strong as its password.** Anyone with a copy of the file can try passwords against it without using this tool.
 
 ## Problems in other projects
 

@@ -4,9 +4,9 @@
 [![Coveralls](https://img.shields.io/coverallsCoverage/github/elliotwutingfeng/bitwarden_backup_decryptor?logo=coveralls&style=for-the-badge)](https://coveralls.io/github/elliotwutingfeng/bitwarden_backup_decryptor?branch=main)
 [![LICENSE](https://img.shields.io/badge/LICENSE-GPLv3-GREEN?style=for-the-badge)](LICENSE)
 
-Offline CLI tool to decrypt and audit backup files exported from [Bitwarden](https://bitwarden.com).
+Offline command-line tool, not a library, to decrypt and audit backup files exported from [Bitwarden](https://bitwarden.com). This application is not affiliated with Bitwarden, Inc.
 
-**This is a command-line tool, not a library.** Do not add it to your `pubspec.yaml`. It has no public Dart API, and its internals may change in any release. Version numbers describe changes to the commands, options, exit codes and output format only.
+Do not add it to your `pubspec.yaml`. It has no public Dart API, and its internals may change in any release. Version numbers describe changes to the commands, options, exit codes and output format only, and may not necessarily follow semantic versioning conventions.
 
 > [!CAUTION]
 > Bitwarden Backup Decryptor is an **unofficial** third-party application. It is **not affiliated** with Bitwarden, Inc., and it is **not endorsed** by Bitwarden, Inc. Use it at your own risk.
