@@ -1,4 +1,4 @@
-// CLI tool to decrypt backup files exported from Bitwarden
+// Offline CLI tool to decrypt and audit backup files exported from Bitwarden
 // Copyright (C) 2024 Wu Tingfeng <wutingfeng@outlook.com>
 //
 // This program is free software: you can redistribute it and/or modify
@@ -29,6 +29,7 @@ const String testVaultSalt = 'ZWJYgGWulXafn/ABTx/Cuw==';
 
 /// Sample vault JSON retrieved from
 /// https://bitwarden.com/help/condition-bitwarden-import/#condition-a-json
+/// modified with extra logins that demonstrate the password audit.
 const String testPlainTextVaultFileName = 'test/individual.json';
 final String testPlainTextVault = File(testPlainTextVaultFileName)
     .readAsStringSync()

@@ -1,10 +1,11 @@
 {
     "$schema": "https://docs.renovatebot.com/renovate-schema.json",
     "extends": ["config:recommended"],
+    "minimumReleaseAge": "14 days",
     "packageRules": [
         {
             "matchUpdateTypes": ["major", "minor", "patch", "pin", "digest", "lockFileMaintenance"],
-            "automerge": true
+            "automerge": false
         }
     ],
     "lockFileMaintenance": {

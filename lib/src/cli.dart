@@ -1,4 +1,4 @@
-// CLI tool to decrypt backup files exported from Bitwarden
+// Offline CLI tool to decrypt and audit backup files exported from Bitwarden
 // Copyright (C) 2024 Wu Tingfeng <wutingfeng@outlook.com>
 //
 // This program is free software: you can redistribute it and/or modify
@@ -17,9 +17,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:bitwarden_backup_decryptor/src/audit_vault.dart';
 import 'package:bitwarden_backup_decryptor/src/decrypt_vault.dart';
-
-export 'package:bitwarden_backup_decryptor/src/decrypt_vault.dart';
 
 /// Prompt user for password.
 String getPass({String prompt = ''}) {
@@ -32,11 +31,53 @@ String getPass({String prompt = ''}) {
   return passphrase;
 }
 
+/// Separate the options in [args] from the arguments for [getVault].
+///
+/// `minScore` is null if the user did not ask for an audit. `silent` is true if
+/// progress messages should be hidden.
+({List<String> vaultArgs, int? minScore, bool silent}) parseArgs(
+  List<String> args,
+) {
+  const String option = '--min-score=';
+  final List<String> vaultArgs = [];
+  bool audit = false;
+  bool silent = false;
+  int? minScore;
+  for (final String arg in args) {
+    if (arg == '--audit') {
+      audit = true;
+    } else if (arg == '--silent') {
+      silent = true;
+    } else if (arg.startsWith(option)) {
+      minScore = int.tryParse(arg.substring(option.length), radix: 10);
+      if (minScore == null ||
+          minScore < lowestMinScore ||
+          minScore > highestMinScore) {
+        throw ArgumentError(
+          '--min-score must be a whole number from $lowestMinScore to '
+          '$highestMinScore',
+        );
+      }
+    } else {
+      vaultArgs.add(arg);
+    }
+  }
+  if (minScore != null && !audit) {
+    throw ArgumentError('--min-score can only be used with --audit');
+  }
+  return (
+    vaultArgs: vaultArgs,
+    minScore: audit ? minScore ?? defaultMinScore : null,
+    silent: silent,
+  );
+}
+
 /// Read encrypted vault content from user prompt.
 Map<String, dynamic> getVault(List<String> args) {
   if (args.length != 1) {
     throw ArgumentError(
-      'Usage: ${Platform.script.pathSegments.last} <filename>',
+      'Usage: bitwarden_backup_decryptor [--silent] '
+      '[--audit [--min-score=<$lowestMinScore-$highestMinScore>]] <filename>',
     );
   }
   final String filePath = args[0];
@@ -69,31 +110,49 @@ Map<String, dynamic> getVault(List<String> args) {
 }
 
 // coverage:ignore-start
-void _terminate(String message) {
-  stderr.writeln(message);
-  exit(1);
-}
-
 void main(List<String> args) {
+  void terminate(String message) {
+    stderr.writeln('⛔ $message');
+    exit(1);
+  }
+
   try {
-    final Map<String, dynamic> vault = getVault(args);
-    final String passphrase = getPass(
-      prompt: 'Enter Bitwarden encrypted backup password: ',
+    final (:List<String> vaultArgs, :int? minScore, :bool silent) = parseArgs(
+      args,
     );
-    stdout.write(decryptVault(vault, passphrase));
+    void showProgress(String message) {
+      if (!silent) {
+        stderr.writeln(message);
+      }
+    }
+
+    final Map<String, dynamic> vault = getVault(vaultArgs);
+    final String passphrase = getPass(
+      prompt: '🔑 Enter Bitwarden encrypted backup password: ',
+    );
+    showProgress('🔓 Decrypting...');
+    final String plainTextVault = decryptVault(vault, passphrase);
+    if (minScore == null) {
+      showProgress('');
+      stdout.write(plainTextVault);
+    } else {
+      showProgress('⏳ Generating password audit...');
+      final String audit = auditVault(plainTextVault, minScore: minScore);
+      showProgress('');
+      stdout.write(audit);
+    }
   } on FormatException catch (e) {
-    _terminate(e.message);
+    terminate(e.message);
   } on IncorrectPasswordException catch (e) {
-    _terminate(e.message);
+    terminate(e.message);
   } on FileSystemException catch (e) {
-    _terminate(e.message);
+    terminate(e.message);
   } on StdinException catch (e) {
-    _terminate(e.message);
+    terminate(e.message);
   } on ArgumentError catch (e) {
-    _terminate(e.message as String);
+    terminate(e.message as String);
   } on TypeError catch (e) {
-    _terminate(e.toString());
+    terminate(e.toString());
   }
 }
-
 // coverage:ignore-end

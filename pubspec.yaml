@@ -1,26 +1,37 @@
 name: bitwarden_backup_decryptor
-description: CLI tool to decrypt backup files exported from Bitwarden
+description: Offline command-line tool, not a library, to decrypt and audit backup files exported from Bitwarden.
 version: 0.0.1
 repository: https://github.com/elliotwutingfeng/bitwarden_backup_decryptor
 funding:
   - https://www.buymeacoffee.com/elliotwutingfeng
 topics:
+  - cli
   - crypto
   - cryptography
   - encryption
   - security
 
-publish_to: 'none'
+executables:
+  bitwarden_backup_decryptor:
 
 environment:
   sdk: ^3.14.0
 
 dependencies:
-  cipherlib: ^0.12.0
-  convert: ^3.1.2
+  # Only cipherlib and zxcvbnm are imported. The others are indirect dependencies,
+  # pinned because `dart install` ignores pubspec.lock and would otherwise use
+  # newer versions.
+  cipherlib: 0.12.0
+  clock: 1.1.3
+  convertlib: 4.4.4
+  hashlib: 4.2.6
+  intl: 0.20.3
+  meta: 1.19.0
+  path: 1.9.1
+  zxcvbnm: 1.1.2
 
 dev_dependencies:
-  coverage: ^1.16.2
-  lints: ^6.1.0
-  mocktail: ^1.0.5
-  test: ^1.34.0
+  coverage: 1.16.2
+  lints: 6.1.0
+  mocktail: 1.0.5
+  test: 1.34.0
