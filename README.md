@@ -34,12 +34,16 @@ Do not add it to your `pubspec.yaml`. It has no public Dart API, and its interna
 
 ## Install
 
-```bash
-dart install bitwarden_backup_decryptor
-bitwarden_backup_decryptor <filename>
-```
+To reduce risk of supply-chain attacks, install only from a clone of this repository. The commands below use the exact dependency versions in `pubspec.lock` and check their content against its hashes.
 
-Every dependency of the installed tool has a fixed version. To also check their content against the hashes in `pubspec.lock`, run the tool from a clone of this repository, as in the examples below.
+```bash
+git clone https://github.com/elliotwutingfeng/bitwarden_backup_decryptor
+cd bitwarden_backup_decryptor
+dart pub get --enforce-lockfile
+dart install "bitwarden_backup_decryptor@{path: $PWD}"
+# You may need to add the Dart SDK's bin directory to your PATH environment variable, if it is not already.
+# Usage: bitwarden_backup_decryptor your_backup_file.json
+```
 
 ## Decrypt vault
 
